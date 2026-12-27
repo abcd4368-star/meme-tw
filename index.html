@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#11131a" />
+  <title>台灣流行梗百科｜最新迷因・一鍵做梗圖・網路老人測驗</title>
+  <style>
+    :root {
+      --bg: #11131a;
+      --surface: #1a1e29;
+      --surface-2: #242a3a;
+      --border: #333c52;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #facc15;
+      --accent-2: #f97316;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --red: #f43f5e;
+      --purple: #a855f7;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", sans-serif;
+      line-height: 1.48;
+      overflow-x: hidden;
+      touch-action: manipulation;
+    }
+
+    .app-wrap {
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 12px 13px 94px;
+      min-height: 100vh;
+    }
+
+    /* ===== 頂部標題列 ===== */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 8px;
+      z-index: 30;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #facc15, #f97316);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 15.5px;
+      font-weight: 900;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .db-pill {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 9px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .db-pill.synced {
+      color: #86efac;
+      border-color: rgba(34, 197, 94, 0.5);
+      background: rgba(34, 197, 94, 0.12);
+    }
+
+    /* ===== 分頁切換 ===== */
+    .view { display: none; }
+    .view.active { display: block; }
+
+    /* ===== 共用按鈕 ===== */
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.08s ease;
+      user-select: none;
+    }
+
+    .btn:active:not(:disabled) { transform: scale(0.97); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #facc15, #f97316);
+      color: #181004;
+    }
+
+    .btn-blue {
+      background: linear-gradient(135deg, #38bdf8, #2563eb);
+      color: #fff;
+    }
+
+    .btn-green {
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+      color: #052e16;
+    }
+
+    .btn-ghost {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    /* ===== 分頁 1：流行梗百科 ===== */
+    .search-box {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+
+    .search-input {
+      flex: 1;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 10px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search-input:focus { border-color: var(--accent); }
+
+    .filter-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      scrollbar-width: none;
+    }
+
+    .filter-row::-webkit-scrollbar { display: none; }
+
+    .filter-pill {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 6px 12px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .filter-pill.active {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.16);
+      color: #fef08a;
+    }
+
+    .meme-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .meme-card {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+    }
+
+    .meme-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .meme-title {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fde047;
+      margin: 0;
+    }
+
+    .meme-cat {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 8px;
+      background: var(--surface-2);
+      color: #7dd3fc;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .meme-meaning {
+      font-size: 13.5px;
+      color: #f1f5f9;
+      margin-bottom: 6px;
+    }
+
+    .meme-meta {
+      font-size: 12px;
+      color: var(--muted);
+      background: rgba(0, 0, 0, 0.22);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 9px;
+      line-height: 1.5;
+    }
+
+    .meme-meta strong { color: #cbd5e1; }
+
+    .meme-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+    }
+
+    .meme-actions .btn {
+      padding: 8px 10px;
+      font-size: 12.5px;
+    }
+
+    /* ===== 分頁 2：一鍵做梗圖 ===== */
+    .card-block {
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 13px 14px;
+      margin-bottom: 12px;
+    }
+
+    .maker-preview-wrap {
+      background: #0a0c12;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 6px;
+      margin-bottom: 10px;
+    }
+
+    #memeCanvas {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 9px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 8px 0 4px;
+    }
+
+    .text-input {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .text-input:focus { border-color: var(--accent); }
+
+    .style-pills {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      margin-top: 6px;
+      scrollbar-width: none;
+    }
+
+    .style-pills::-webkit-scrollbar { display: none; }
+
+    .style-pill {
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .style-pill.active {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.16);
+      color: #fef08a;
+    }
+
+    .upload-row {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 7px;
+      margin-top: 10px;
+    }
+
+    .maker-action-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* ===== 分頁 3：網路老人測驗 ===== */
+    .quiz-hero {
+      text-align: center;
+      padding: 18px 14px;
+    }
+
+    .quiz-hero h2 {
+      margin: 6px 0;
+      font-size: 20px;
+      font-weight: 900;
+      color: #fde047;
+    }
+
+    .quiz-hero p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .quiz-progress-outer {
+      width: 100%;
+      height: 10px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .quiz-progress-inner {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #facc15, #f97316);
+      transition: width 0.25s ease;
+    }
+
+    .q-title {
+      font-size: 17px;
+      font-weight: 900;
+      margin: 0 0 12px;
+      line-height: 1.45;
+    }
+
+    .opt-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 11px 13px;
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+      line-height: 1.4;
+    }
+
+    .opt-btn.correct {
+      border-color: var(--green);
+      background: rgba(34, 197, 94, 0.2);
+      color: #bbf7d0;
+    }
+
+    .opt-btn.wrong {
+      border-color: var(--red);
+      background: rgba(244, 63, 94, 0.2);
+      color: #fecdd3;
+    }
+
+    .quiz-fb {
+      margin-top: 11px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      display: none;
+    }
+
+    .quiz-fb.show { display: block; }
+    .quiz-fb.ok { background: rgba(34, 197, 94, 0.16); border: 1.5px solid var(--green); }
+    .quiz-fb.bad { background: rgba(244, 63, 94, 0.16); border: 1.5px solid var(--red); }
+
+    /* ===== 純酷澎分潤補給站 ===== */
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 9px;
+    }
+
+    .section-title { font-size: 13.5px; font-weight: 900; }
+
+    .promo-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+      margin-bottom: 9px;
+    }
+
+    .promo-tab {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 999px;
+      padding: 7px 5px;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .promo-tab.active {
+      border-color: var(--accent);
+      background: rgba(250, 204, 21, 0.16);
+      color: #fef08a;
+    }
+
+    .promo-card {
+      display: block;
+      text-decoration: none;
+      border-radius: 13px;
+      padding: 12px 13px;
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+    }
+
+    .promo-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 5px;
+    }
+
+    .promo-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 7px;
+      background: rgba(0, 0, 0, 0.3);
+    }
+
+    .promo-disclosure { font-size: 10.5px; opacity: 0.82; }
+    .promo-title { font-size: 15px; font-weight: 900; margin-bottom: 3px; }
+    .promo-desc { font-size: 12.5px; opacity: 0.92; margin-bottom: 8px; }
+    .promo-cta {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 900;
+      padding: 5px 11px;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.2);
+    }
+
+    /* 站長其他 5 款免費工具 */
+    .cross-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .cross-link {
+      flex: 1 1 30%;
+      display: block;
+      text-decoration: none;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 11px;
+      padding: 8px 6px;
+      color: var(--text);
+      text-align: center;
+    }
+
+    .cross-link .ico { font-size: 17px; margin-bottom: 2px; }
+    .cross-link .t { font-size: 11px; font-weight: 900; white-space: nowrap; }
+
+    .footer-note {
+      text-align: center;
+      font-size: 10.5px;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* ===== 底部固定導覽列 ===== */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(17, 19, 26, 0.96);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-top: 1.5px solid var(--border);
+      padding: 7px 12px calc(7px + env(safe-area-inset-bottom));
+      z-index: 40;
+    }
+
+    .nav-inner {
+      max-width: 520px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 7px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1.5px solid transparent;
+      border-radius: 12px;
+      padding: 6px 4px;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+
+    .nav-btn .n-ico { font-size: 18px; line-height: 1.1; }
+
+    .nav-btn.active {
+      color: var(--accent);
+      background: rgba(250, 204, 21, 0.12);
+      border-color: rgba(250, 204, 21, 0.45);
+    }
+
+    /* ===== 彈窗（測驗鑑定書） ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.85);
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      width: 100%;
+      max-width: 430px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 9px;
+    }
+
+    .modal-title { font-size: 15px; font-weight: 900; }
+
+    .modal-close {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .cert-img-wrap {
+      background: #0a0c12;
+      border-radius: 12px;
+      padding: 6px;
+      margin-bottom: 9px;
+      border: 1.5px solid var(--border);
+    }
+
+    #certPreviewImg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 8px;
+    }
+
+    .inapp-note {
+      display: none;
+      background: var(--surface-2);
+      border: 1.5px solid #475569;
+      border-radius: 11px;
+      padding: 9px;
+      margin: 9px 0;
+      font-size: 12px;
+      color: #e2e8f0;
+      line-height: 1.48;
+    }
+
+    .inapp-note.show { display: block; }
+
+    .inapp-note-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7px;
+      margin-top: 8px;
+    }
+
+    /* 純圖截圖模式 */
+    .pure-overlay {
+      position: fixed;
+      inset: 0;
+      background: #000;
+      z-index: 140;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+    }
+
+    .pure-overlay.open { display: flex; }
+
+    #pureImg {
+      max-width: 100%;
+      max-height: 85vh;
+      object-fit: contain;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .pure-bar {
+      margin-top: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      transition: opacity 0.2s ease;
+    }
+
+    .pure-overlay.clean-shot .pure-bar {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .pure-tip { font-size: 12px; color: #cbd5e1; }
+
+    .pure-close-btn {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 9px 22px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      left: 50%;
+      bottom: 82px;
+      transform: translateX(-50%) translateY(16px);
+      background: rgba(17, 19, 26, 0.96);
+      color: #fff;
+      border: 2px solid var(--accent);
+      padding: 8px 15px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      z-index: 160;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    #certCanvas { display: none; }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- 頂部狀態列 -->
+    <header class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">🔥</div>
+        <div class="brand-title">台灣流行梗百科</div>
+      </div>
+      <span id="dbStatusPill" class="db-pill">📚 內建精選庫</span>
+    </header>
+
+    <!-- ================= 分頁 1：流行梗百科 ================= -->
+    <main id="viewWiki" class="view active">
+      <div class="search-box">
+        <input id="searchInput" class="search-input" type="search" placeholder="搜尋梗名、意思、出處（例：咕咕嘎嘎、破防）" />
+      </div>
+      <div id="catFilterRow" class="filter-row"></div>
+      <div id="memeList" class="meme-list"></div>
+
+      <!-- 純酷澎分潤補給站 -->
+      <section class="card-block">
+        <div class="section-head">
+          <span class="section-title">🍿 滑脆吃瓜必備・酷澎火箭速配補給站</span>
+          <button id="btnShufflePromo" class="btn btn-ghost" type="button" style="padding:4px 9px; font-size:11.5px;">換一個 ↻</button>
+        </div>
+        <div id="promoTabs" class="promo-tabs"></div>
+        <div id="promoCardContainer"></div>
+        <div class="footer-note">
+          本工具免費提供，部分推薦連結為聯盟分潤連結，不影響您的購買價格，感謝支持運作。
+        </div>
+      </section>
+
+      <!-- 站長其他 5 款免費工具 -->
+      <section class="card-block">
+        <div class="section-head">
+          <span class="section-title">🕹️ 站長的其他免費小工具</span>
+        </div>
+        <div class="cross-flex">
+          <a class="cross-link" href="https://abcd4368-star.github.io/red-banner/" target="_blank" rel="noopener noreferrer">
+            <div class="ico">🧨</div>
+            <div class="t">厭世紅布條</div>
+          </a>
+          <a class="cross-link" href="https://abcd4368-star.github.io/moyu-muyu/" target="_blank" rel="noopener noreferrer">
+            <div class="ico">🪵</div>
+            <div class="t">功德木魚</div>
+          </a>
+          <a class="cross-link" href="https://abcd4368-star.github.io/jp-survival/" target="_blank" rel="noopener noreferrer">
+            <div class="ico">🇯🇵</div>
+            <div class="t">生存日語</div>
+          </a>
+          <a class="cross-link" href="https://abcd4368-star.github.io/suika-tw/" target="_blank" rel="noopener noreferrer">
+            <div class="ico">🧋</div>
+            <div class="t">合成大西瓜</div>
+          </a>
+          <a class="cross-link" href="https://abcd4368-star.github.io/-moyu-game/" target="_blank" rel="noopener noreferrer">
+            <div class="ico">🕵️</div>
+            <div class="t">薪水小偷</div>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= 分頁 2：一鍵做梗圖 ================= -->
+    <main id="viewMaker" class="view">
+      <section class="card-block">
+        <div class="maker-preview-wrap">
+          <canvas id="memeCanvas" width="1080" height="1080"></canvas>
+        </div>
+
+        <label class="field-label">上方大字（梗圖主標）</label>
+        <input id="makerTopText" class="text-input" type="text" value="你信他還是信我是秦始皇" maxlength="36" />
+
+        <label class="field-label">下方吐槽（可留白）</label>
+        <input id="makerBottomText" class="text-input" type="text" value="現在馬上轉帳 50 元請我喝珍奶" maxlength="40" />
+
+        <label class="field-label">選擇底圖風格（或上傳自己的照片）</label>
+        <div id="stylePills" class="style-pills"></div>
+
+        <div class="upload-row">
+          <label class="btn btn-ghost" style="cursor:pointer;">
+            📷 從相簿選照片當底圖
+            <input id="photoUpload" type="file" accept="image/*" style="display:none;" />
+          </label>
+          <button id="btnRandomMemeText" class="btn btn-ghost" type="button">🎲 隨機抽一句梗</button>
+        </div>
+
+        <div class="maker-action-grid">
+          <button id="btnDownloadMeme" class="btn btn-gold" type="button">⬇️ 下載梗圖 PNG</button>
+          <button id="btnPureMeme" class="btn btn-blue" type="button">📸 純圖直接截圖</button>
+        </div>
+
+        <div id="makerInAppNote" class="inapp-note">
+          <div id="makerInAppText">📱 目前在 App 內建瀏覽器，系統限制直接下載。建議點「📸 純圖直接截圖」，或用 Chrome 開啟一鍵存圖！</div>
+          <div class="inapp-note-btns">
+            <button id="btnMakerNotePure" class="btn btn-gold" type="button" style="padding:8px; font-size:12px;">📸 開啟純圖截圖</button>
+            <button id="btnMakerNoteExt" class="btn btn-ghost" type="button" style="padding:8px; font-size:12px;">📋 複製網址用 Chrome 開</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ================= 分頁 3：網路老人測驗 ================= -->
+    <main id="viewQuiz" class="view">
+      <section id="quizStartCard" class="card-block quiz-hero">
+        <div style="font-size:44px;">🧠🔥</div>
+        <h2>2027 網路衝浪年齡測驗</h2>
+        <p>從最新流行梗題庫隨機抽 5 題！測看看你是走在最前線的「脆神仙」，還是已經脫節的「網路山頂洞人」？</p>
+        <button id="btnStartQuiz" class="btn btn-gold" type="button" style="width:100%; padding:13px; font-size:15.5px;">🚀 開始測驗（5 題限時不求人）</button>
+      </section>
+
+      <section id="quizPlayCard" class="card-block" style="display:none;">
+        <div class="quiz-progress-outer">
+          <div id="quizProgressFill" class="quiz-progress-inner"></div>
+        </div>
+        <div id="quizStepLabel" style="font-size:12px; color:var(--blue); font-weight:800; margin-bottom:6px;">第 1 / 5 題</div>
+        <h3 id="quizQuestion" class="q-title">題目載入中...</h3>
+        <div id="quizOptions" class="opt-list"></div>
+        <div id="quizFeedback" class="quiz-fb"></div>
+        <button id="btnNextQuestion" class="btn btn-gold" type="button" style="width:100%; margin-top:12px; display:none;">下一題 →</button>
+      </section>
+    </main>
+  </div>
+
+  <!-- 底部固定導覽列 -->
+  <nav class="bottom-nav">
+    <div class="nav-inner">
+      <button class="nav-btn active" type="button" data-tab="wiki">
+        <span class="n-ico">📚</span>
+        <span>流行梗百科</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="maker">
+        <span class="n-ico">🎨</span>
+        <span>一鍵做梗圖</span>
+      </button>
+      <button class="nav-btn" type="button" data-tab="quiz">
+        <span class="n-ico">🧠</span>
+        <span>網路老人測驗</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- 測驗結果鑑定書彈窗 -->
+  <div id="certModal" class="modal-backdrop">
+    <div class="modal-box">
+      <div class="modal-head">
+        <span id="certModalTitle" class="modal-title">🏆 你的網路衝浪年齡鑑定書</span>
+        <button id="btnCloseCert" class="modal-close" type="button">關閉</button>
+      </div>
+      <div class="cert-img-wrap">
+        <img id="certPreviewImg" alt="網路衝浪年齡鑑定書" />
+      </div>
+      <div class="maker-action-grid" style="margin-top:0; margin-bottom:9px;">
+        <button id="btnDownloadCert" class="btn btn-gold" type="button">⬇️ 下載鑑定書</button>
+        <button id="btnPureCert" class="btn btn-blue" type="button">📸 純圖直接截圖</button>
+      </div>
+
+      <div id="certInAppNote" class="inapp-note">
+        <div id="certInAppText">📱 目前在 App 內建瀏覽器，請點「📸 純圖直接截圖」或改用 Chrome 開啟一鍵存圖！</div>
+        <div class="inapp-note-btns">
+          <button id="btnCertNotePure" class="btn btn-gold" type="button" style="padding:8px; font-size:12px;">📸 開啟純圖截圖</button>
+          <button id="btnCertNoteExt" class="btn btn-ghost" type="button" style="padding:8px; font-size:12px;">📋 複製網址用 Chrome 開</button>
+        </div>
+      </div>
+
+      <div id="modalPromoContainer"></div>
+    </div>
+  </div>
+
+  <!-- 純圖截圖模式 -->
+  <div id="pureOverlay" class="pure-overlay">
+    <img id="pureImg" alt="純圖模式預覽" />
+    <div class="pure-bar">
+      <div class="pure-tip">💡 點一下圖片可隱藏／顯示按鈕，截圖發脆零干擾</div>
+      <button id="btnClosePure" class="pure-close-btn" type="button">✕ 關閉純圖模式</button>
+    </div>
+  </div>
+
+  <canvas id="certCanvas" width="1080" height="1350"></canvas>
+  <div id="toast" class="toast"></div>
+
+  <script>
+    /* =====================================================================
+     * 【站長專屬設定區 1】Google 試算表 CSV 網址
+     * 只要把 Google 試算表「檔案 → 共用 → 發布到網路 → 選逗號分隔值 (.csv)」的網址
+     * 貼到下面引號裡，以後用手機改試算表，網站就會自動更新最新流行梗！
+     * （留空時會自動顯示下方內建的精選流行梗庫）
+     * ===================================================================== */
+    const SHEET_CSV_URL = '';
+
+    /* =====================================================================
+     * 【站長專屬設定區 2】純酷澎分潤清單
+     * ===================================================================== */
+    const PROMO_LIST = [
+      {
+        id: 'snack',
+        tabLabel: '🍪 日韓零食',
+        badge: '🍪 酷澎人氣零嘴',
+        title: '滑脆吃瓜必備・日韓餅乾零食快補貨',
+        desc: '看最新迷因笑到停不下來？酷澎火箭速配日韓人氣零食，隔天直接送到家！',
+        cta: '逛逛酷澎日韓零食 →',
+        url: 'https://coupa.ng/cscYiN',
+        bg: 'linear-gradient(135deg, #4c1d95, #7e22ce)',
+        borderColor: '#c084fc'
+      },
+      {
+        id: 'coffee',
+        tabLabel: '☕ 提神咖啡',
+        badge: '☕ 酷澎火箭速配',
+        title: '熬夜追梗不當機・箱購咖啡飲料特價',
+        desc: '每天都要跟上最新網路流行語？先來一箱冰美式提神，上班摸魚滑脆更有精神！',
+        cta: '搶購箱購咖啡優惠 →',
+        url: 'https://coupa.ng/cscYgq',
+        bg: 'linear-gradient(135deg, #451a03, #78350f)',
+        borderColor: '#d97706'
+      },
+      {
+        id: 'tissue',
+        tabLabel: '🧻 衛生紙',
+        badge: '🧻 酷澎箱購直送',
+        title: '笑到流淚必囤・箱購衛生紙直送到家',
+        desc: '迷因看太多笑出眼淚？酷澎箱購衛生紙免搬運直接送到家，順便補滿日用品！',
+        cta: '看看箱購衛生紙 →',
+        url: 'https://coupa.ng/cscYmf',
+        bg: 'linear-gradient(135deg, #0c4a6e, #1e3a8a)',
+        borderColor: '#38bdf8'
+      }
+    ];
+
+    /* =====================================================================
+     * 內建精選流行梗資料庫（沒接試算表也能立刻玩，接上後自動合併/取代）
+     * 試算表欄位順序：title, category, meaning, origin, example, memeText
+     * ===================================================================== */
+    const DEFAULT_MEMES = [
+      {
+        title: '咕咕嘎嘎',
+        category: '動物迷因',
+        meaning: '模仿企鵝或小動物裝傻、賣萌、腦袋放空時的魔性擬聲詞，常用來敷衍或緩和氣氛。',
+        origin: '源自二次元與社群二創企鵝角色迷因，因節奏洗腦在脆與短影音爆紅。',
+        example: '主管問我進度到哪了，我內心只剩：咕咕嘎嘎。',
+        memeText: '別問我進度了｜我只會咕咕嘎嘎'
+      },
+      {
+        title: '我的刀盾',
+        category: '動物迷因',
+        meaning: '形容遇到突然的衝擊、被氣到或準備應戰時，假裝拿出武器護體的搞笑反應。',
+        origin: '源自網路迷因貓咪／動物配上「我的刀盾」台詞的魔性剪輯。',
+        example: '下班前五分鐘客戶說要改版，快把我的刀盾拿來！',
+        memeText: '客戶說要改版？｜快把我的刀盾拿來'
+      },
+      {
+        title: '破防了',
+        category: '脆流行語',
+        meaning: '原本指遊戲中防禦被打破，現指內心防線瞬間崩潰，可能是被戳中痛點、感動到哭或氣到受不了。',
+        origin: '由遊戲術語延伸到各大社群平台，成為台灣網友高頻情緒用語。',
+        example: '看到月底帳戶餘額只剩三位數，我直接破防了。',
+        memeText: '月底看了一下餘額｜我直接破防了'
+      },
+      {
+        title: '情緒價值',
+        category: '脆流行語',
+        meaning: '指一個人能帶給他人的正向情緒感受（如安慰、誇獎、傾聽、逗人開心），現代人交友與職場最看重的軟實力。',
+        origin: '源自心理學與兩性討論，在 Threads 與 IG 爆紅成日常必用詞。',
+        example: '這間飲料店店員笑起來超親切，情緒價值直接給滿。',
+        memeText: '薪水沒漲沒關係｜至少情緒價值要給滿'
+      },
+      {
+        title: '精神離職',
+        category: '職場社畜',
+        meaning: '肉體還乖乖坐在公司電腦前打卡上班，但靈魂跟心態早已遞出辭呈，對公司的荒謬事完全無感。',
+        origin: '台灣與亞洲社畜社群對高壓職場的幽默自嘲。',
+        example: '我早就精神離職半年了，現在只是肉身來領薪水。',
+        memeText: '肉體準時打卡｜靈魂早已精神離職'
+      },
+      {
+        title: '帶薪拉屎',
+        category: '職場社畜',
+        meaning: '在上班時間去公司廁所滑手機放空，等於讓老闆付錢請自己上廁所，是社畜最神聖的合法摸魚儀式。',
+        origin: '職場摸魚文化經典詞彙，甚至衍生出各種年收計算機。',
+        example: '每天帶薪拉屎十分鐘，一年下來也是多領了好幾千塊。',
+        memeText: '老闆付錢我蹲廁所｜這叫合法帶薪拉屎'
+      },
+      {
+        title: '你信他還是信我是秦始皇',
+        category: '經典諧音',
+        meaning: '用來吐槽某件事荒謬到極點、完全不可信，跟「我是秦始皇，打錢」一樣離譜。',
+        origin: '改編自經典詐騙簡訊「我是秦始皇，並沒有死，現在需要錢解凍兵馬俑」。',
+        example: '他說今年年終會發六個月，你信他還是信我是秦始皇？',
+        memeText: '老闆說明年一定加薪｜你信他還是信我是秦始皇'
+      },
+      {
+        title: '聽君一席話，如聽一席話',
+        category: '經典諧音',
+        meaning: '表面上很禮貌稱讚對方講得很有道理，實際上吐槽對方「講了一大堆廢話，完全沒重點」。',
+        origin: '屬於「廢話文學」代表句型，開會聽主管畫大餅時超好用。',
+        example: '開了兩小時的會結論是要大家更努力，真是聽君一席話，如聽一席話。',
+        memeText: '開會兩小時沒結論｜聽君一席話，如聽一席話'
+      },
+      {
+        title: '歸剛欸',
+        category: '經典諧音',
+        meaning: '台語「整天都在搞這齣／有完沒完」的諧音寫法，用來表達無奈又覺得好笑。',
+        origin: '源自台灣網路爆紅的水母配音迷因影片，成為萬用回覆台詞。',
+        example: '才剛修好電腦又當機，真的歸剛欸！',
+        memeText: '才剛處理完又出包｜真的歸剛欸'
+      },
+      {
+        title: '社恐／社牛',
+        category: '脆流行語',
+        meaning: '「社恐」指社交恐懼症，怕生只想獨處；「社牛」指社交牛逼症，跟陌生人三秒就能變熟。',
+        origin: '網路流行人格標籤，常用來快速介紹自己的社交電量。',
+        example: '我平常是超級社恐，但只要聊到八卦就會瞬間變社牛。',
+        memeText: '上班超級社恐｜團購飲料瞬間變社牛'
+      },
+      {
+        title: '暈船',
+        category: '脆流行語',
+        meaning: '形容在曖昧階段太快陷入感情、對對方產生過度幻想而失去理智，需要朋友幫忙「下船」。',
+        origin: '台灣年輕族群戀愛必備用語，常見衍生詞有「暈船仔、勒戒所」。',
+        example: '他只是隨口問你吃飽沒，別這麼快就暈船好嗎！',
+        memeText: '他只是禮貌問候｜請立刻停止暈船'
+      },
+      {
+        title: '沒事啦，哪次不沒事',
+        category: '職場社畜',
+        meaning: '表面上說沒關係、無所謂，其實心裡早就翻白眼到後腦勺的無奈敷衍。',
+        origin: '改編自台灣流行句型「哪次不…」，在回覆雷隊友時極具殺傷力。',
+        example: '臨時改期又沒提前說？沒事啦，哪次不沒事。',
+        memeText: '臨時改需求？｜沒事啦，哪次不沒事'
+      }
+    ];
+
+    /* =====================================================================
+     * 梗圖產生器 5 種內建底圖風格
+     * ===================================================================== */
+    const MAKER_STYLES = [
+      { id: 'classic', label: '🖤 經典黑底', bg1: '#09090b', bg2: '#18181b', border: '#facc15', topColor: '#ffffff', botColor: '#fde047' },
+      { id: 'banner',  label: '🧨 紅布條警告', bg1: '#b91c1c', bg2: '#7f1d1d', border: '#fde047', topColor: '#fef08a', botColor: '#ffffff' },
+      { id: 'cyber',   label: '💜 迷因紫藍', bg1: '#312e81', bg2: '#581c87', border: '#38bdf8', topColor: '#ffffff', botColor: '#7dd3fc' },
+      { id: 'paper',   label: '📰 頭條新聞', bg1: '#f8fafc', bg2: '#e2e8f0', border: '#0f172a', topColor: '#0f172a', botColor: '#dc2626' },
+      { id: 'green',   label: '💚 職場護眼', bg1: '#064e3b', bg2: '#022c22', border: '#4ade80', topColor: '#ffffff', botColor: '#bbf7d0' }
+    ];
+
+    /* =====================================================================
+     * 狀態與環境偵測
+     * ===================================================================== */
+    const ua = navigator.userAgent || '';
+    const isLineBrowser = /Line\//i.test(ua);
+    const isInAppBrowser = /Line\/|FBAN|FBAV|FB_IAB|Instagram|Barcelona|Threads/i.test(ua);
+
+    let memesDB = DEFAULT_MEMES.slice();
+    let activeCategory = '全部';
+    let searchQuery = '';
+    let promoIndex = 0;
+
+    // Maker 狀態
+    let currentStyleIdx = 0;
+    let uploadedImg = null;
+
+    // Quiz 狀態
+    let quizQuestions = [];
+    let quizIdx = 0;
+    let quizScore = 0;
+    let quizAnswered = false;
+
+    /* DOM 參照 */
+    const dbStatusPill = document.getElementById('dbStatusPill');
+    const searchInput = document.getElementById('searchInput');
+    const catFilterRow = document.getElementById('catFilterRow');
+    const memeList = document.getElementById('memeList');
+    const promoTabs = document.getElementById('promoTabs');
+    const promoCardContainer = document.getElementById('promoCardContainer');
+    const modalPromoContainer = document.getElementById('modalPromoContainer');
+
+    const memeCanvas = document.getElementById('memeCanvas');
+    const makerTopText = document.getElementById('makerTopText');
+    const makerBottomText = document.getElementById('makerBottomText');
+    const stylePills = document.getElementById('stylePills');
+    const photoUpload = document.getElementById('photoUpload');
+    const makerInAppNote = document.getElementById('makerInAppNote');
+    const makerInAppText = document.getElementById('makerInAppText');
+    const btnMakerNoteExt = document.getElementById('btnMakerNoteExt');
+
+    const quizStartCard = document.getElementById('quizStartCard');
+    const quizPlayCard = document.getElementById('quizPlayCard');
+    const quizProgressFill = document.getElementById('quizProgressFill');
+    const quizStepLabel = document.getElementById('quizStepLabel');
+    const quizQuestion = document.getElementById('quizQuestion');
+    const quizOptions = document.getElementById('quizOptions');
+    const quizFeedback = document.getElementById('quizFeedback');
+    const btnNextQuestion = document.getElementById('btnNextQuestion');
+
+    const certModal = document.getElementById('certModal');
+    const certCanvas = document.getElementById('certCanvas');
+    const certPreviewImg = document.getElementById('certPreviewImg');
+    const certInAppNote = document.getElementById('certInAppNote');
+    const certInAppText = document.getElementById('certInAppText');
+    const btnCertNoteExt = document.getElementById('btnCertNoteExt');
+
+    const pureOverlay = document.getElementById('pureOverlay');
+    const pureImg = document.getElementById('pureImg');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+    function showToast(msg) {
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toastEl.classList.remove('show'), 2200);
+    }
+
+    /* =====================================================================
+     * Google 試算表 CSV 解析器（零依賴，支援引號與逗號）
+     * ===================================================================== */
+    function parseCSV(text) {
+      const rows = [];
+      let row = [];
+      let field = '';
+      let inQuotes = false;
+
+      for (let i = 0; i < text.length; i++) {
+        const ch = text[i];
+        const next = text[i + 1];
+
+        if (inQuotes) {
+          if (ch === '"' && next === '"') {
+            field += '"';
+            i++;
+          } else if (ch === '"') {
+            inQuotes = false;
+          } else {
+            field += ch;
+          }
+        } else {
+          if (ch === '"') {
+            inQuotes = true;
+          } else if (ch === ',') {
+            row.push(field.trim());
+            field = '';
+          } else if (ch === '\n' || ch === '\r') {
+            if (ch === '\r' && next === '\n') i++;
+            row.push(field.trim());
+            if (row.some(cell => cell !== '')) rows.push(row);
+            row = [];
+            field = '';
+          } else {
+            field += ch;
+          }
+        }
+      }
+      if (field.length > 0 || row.length > 0) {
+        row.push(field.trim());
+        if (row.some(cell => cell !== '')) rows.push(row);
+      }
+      return rows;
+    }
+
+    async function loadGoogleSheetData() {
+      if (!SHEET_CSV_URL || !SHEET_CSV_URL.startsWith('http')) return;
+      dbStatusPill.textContent = '⏳ 同步試算表中...';
+      try {
+        const res = await fetch(SHEET_CSV_URL, { cache: 'no-store' });
+        if (!res.ok) throw new Error('HTTP ' + res.status);
+        const csvText = await res.text();
+        const rows = parseCSV(csvText);
+        if (rows.length < 2) return;
+
+        // 跳過第一列標題，讀取後續資料列
+        const sheetItems = [];
+        for (let i = 1; i < rows.length; i++) {
+          const r = rows[i];
+          if (!r[0]) continue;
+          sheetItems.push({
+            title: r[0] || '',
+            category: r[1] || '最新流行梗',
+            meaning: r[2] || '暫無說明',
+            origin: r[3] || '網路社群流行',
+            example: r[4] || '',
+            memeText: r[5] || r[0]
+          });
+        }
+
+        if (sheetItems.length > 0) {
+          // 試算表新梗排在最前面，後面補上內建精選（自動去重）
+          const seen = new Set(sheetItems.map(x => x.title));
+          const merged = [...sheetItems, ...DEFAULT_MEMES.filter(x => !seen.has(x.title))];
+          memesDB = merged;
+          dbStatusPill.textContent = `☁️ 已同步 ${sheetItems.length} 筆新梗`;
+          dbStatusPill.classList.add('synced');
+          renderWiki();
+        }
+      } catch (e) {
+        dbStatusPill.textContent = '📚 內建精選庫';
+      }
+    }
+
+    /* =====================================================================
+     * 分頁切換
+     * ===================================================================== */
+    function switchTab(tab) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      const map = { wiki: 'viewWiki', maker: 'viewMaker', quiz: 'viewQuiz' };
+      document.getElementById(map[tab]).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      if (tab === 'maker') drawMemeCanvas();
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /* =====================================================================
+     * 分頁 1：流行梗百科渲染
+     * ===================================================================== */
+    function renderWiki() {
+      const cats = ['全部', ...Array.from(new Set(memesDB.map(m => m.category)))];
+      catFilterRow.innerHTML = '';
+      cats.forEach(c => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'filter-pill' + (activeCategory === c ? ' active' : '');
+        b.textContent = c;
+        b.addEventListener('click', () => {
+          activeCategory = c;
+          renderWiki();
+        });
+        catFilterRow.appendChild(b);
+      });
+
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = memesDB.filter(m => {
+        const matchCat = activeCategory === '全部' || m.category === activeCategory;
+        const matchQ = !q ||
+          m.title.toLowerCase().includes(q) ||
+          m.meaning.toLowerCase().includes(q) ||
+          m.origin.toLowerCase().includes(q) ||
+          m.example.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+
+      memeList.innerHTML = '';
+      if (!filtered.length) {
+        memeList.innerHTML = '<div class="card-block" style="text-align:center; color:var(--muted);">找不到相關的流行梗，換個關鍵字試試看吧！</div>';
+        return;
+      }
+
+      filtered.forEach(m => {
+        const card = document.createElement('article');
+        card.className = 'meme-card';
+        card.innerHTML = `
+          <div class="meme-head">
+            <h3 class="meme-title">${m.title}</h3>
+            <span class="meme-cat">${m.category}</span>
+          </div>
+          <div class="meme-meaning">${m.meaning}</div>
+          <div class="meme-meta">
+            <div><strong>出處：</strong>${m.origin}</div>
+            ${m.example ? `<div><strong>造句：</strong>${m.example}</div>` : ''}
+          </div>
+          <div class="meme-actions">
+            <button class="btn btn-ghost btn-copy-meme" type="button">📋 複製造句</button>
+            <button class="btn btn-gold btn-make-meme" type="button">🎨 做成梗圖</button>
+          </div>
+        `;
+
+        card.querySelector('.btn-copy-meme').addEventListener('click', () => {
+          const txt = m.example || `${m.title}：${m.meaning}`;
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(() => showToast('📋 已複製！快去留言區玩梗'));
+          } else {
+            showToast('請長按文字複製喔！');
+          }
+        });
+
+        card.querySelector('.btn-make-meme').addEventListener('click', () => {
+          const parts = (m.memeText || m.title).split('｜');
+          makerTopText.value = parts[0] || m.title;
+          makerBottomText.value = parts[1] || '';
+          switchTab('maker');
+          showToast('🎨 已帶入梗圖產生器！');
+        });
+
+        memeList.appendChild(card);
+      });
+    }
+
+    /* =====================================================================
+     * 分頁 2：一鍵做梗圖 Canvas 繪製（1080x1080）
+     * ===================================================================== */
+    function wrapLines(c, text, maxW) {
+      const lines = [];
+      let line = '';
+      for (const ch of text) {
+        if (c.measureText(line + ch).width > maxW && line) {
+          lines.push(line);
+          line = ch;
+        } else {
+          line += ch;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    function drawMemeCanvas() {
+      const c = memeCanvas.getContext('2d');
+      const W = 1080;
+      const H = 1080;
+      const st = MAKER_STYLES[currentStyleIdx];
+
+      if (uploadedImg) {
+        // 滿版裁切繪製使用者上傳的照片
+        const iw = uploadedImg.width;
+        const ih = uploadedImg.height;
+        const scale = Math.max(W / iw, H / ih);
+        const dw = iw * scale;
+        const dh = ih * scale;
+        c.drawImage(uploadedImg, (W - dw) / 2, (H - dh) / 2, dw, dh);
+
+        // 上下微暗漸層讓白字清晰
+        const topGrad = c.createLinearGradient(0, 0, 0, 280);
+        topGrad.addColorStop(0, 'rgba(0,0,0,0.72)');
+        topGrad.addColorStop(1, 'rgba(0,0,0,0)');
+        c.fillStyle = topGrad;
+        c.fillRect(0, 0, W, 280);
+
+        const botGrad = c.createLinearGradient(0, H - 280, 0, H);
+        botGrad.addColorStop(0, 'rgba(0,0,0,0)');
+        botGrad.addColorStop(1, 'rgba(0,0,0,0.78)');
+        c.fillStyle = botGrad;
+        c.fillRect(0, H - 280, W, 280);
+      } else {
+        const bg = c.createLinearGradient(0, 0, W, H);
+        bg.addColorStop(0, st.bg1);
+        bg.addColorStop(1, st.bg2);
+        c.fillStyle = bg;
+        c.fillRect(0, 0, W, H);
+
+        // 邊框裝飾
+        c.strokeStyle = st.border;
+        c.lineWidth = 10;
+        c.strokeRect(36, 36, W - 72, H - 72);
+      }
+
+      const topTxt = makerTopText.value.trim();
+      const botTxt = makerBottomText.value.trim();
+
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+
+      if (uploadedImg) {
+        // 有照片：文字擺上方與下方經典迷因排版
+        if (topTxt) {
+          c.font = '900 74px "Noto Sans TC", sans-serif';
+          const lines = wrapLines(c, topTxt, W - 110);
+          lines.forEach((ln, idx) => {
+            const y = 115 + idx * 88;
+            c.lineWidth = 14;
+            c.strokeStyle = '#000000';
+            c.strokeText(ln, W / 2, y);
+            c.fillStyle = '#ffffff';
+            c.fillText(ln, W / 2, y);
+          });
+        }
+        if (botTxt) {
+          c.font = '900 68px "Noto Sans TC", sans-serif';
+          const lines = wrapLines(c, botTxt, W - 110);
+          const startY = H - 110 - (lines.length - 1) * 82;
+          lines.forEach((ln, idx) => {
+            const y = startY + idx * 82;
+            c.lineWidth = 14;
+            c.strokeStyle = '#000000';
+            c.strokeText(ln, W / 2, y);
+            c.fillStyle = '#fde047';
+            c.fillText(ln, W / 2, y);
+          });
+        }
+      } else {
+        // 純文字梗圖：置中超醒目排版
+        c.font = '900 84px "Noto Sans TC", sans-serif';
+        const topLines = topTxt ? wrapLines(c, topTxt, W - 160) : [];
+        c.font = '900 60px "Noto Sans TC", sans-serif';
+        const botLines = botTxt ? wrapLines(c, botTxt, W - 160) : [];
+
+        const totalH = topLines.length * 104 + (botLines.length ? 46 + botLines.length * 78 : 0);
+        let curY = (H - totalH) / 2 + 52;
+
+        c.font = '900 84px "Noto Sans TC", sans-serif';
+        topLines.forEach(ln => {
+          c.fillStyle = st.topColor;
+          c.fillText(ln, W / 2, curY);
+          curY += 104;
+        });
+
+        if (botLines.length) {
+          curY += 36;
+          c.font = '900 60px "Noto Sans TC", sans-serif';
+          botLines.forEach(ln => {
+            c.fillStyle = st.botColor;
+            c.fillText(ln, W / 2, curY);
+            curY += 78;
+          });
+        }
+      }
+
+      // 底部小浮水印
+      c.font = '700 24px "Noto Sans TC", sans-serif';
+      c.fillStyle = uploadedImg ? 'rgba(255,255,255,0.65)' : 'rgba(255,255,255,0.35)';
+      c.fillText('台灣流行梗百科・一鍵梗圖產生器', W / 2, H - 58);
+    }
+
+    function renderStylePills() {
+      stylePills.innerHTML = '';
+      MAKER_STYLES.forEach((st, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'style-pill' + (!uploadedImg && idx === currentStyleIdx ? ' active' : '');
+        b.textContent = st.label;
+        b.addEventListener('click', () => {
+          uploadedImg = null;
+          currentStyleIdx = idx;
+          renderStylePills();
+          drawMemeCanvas();
+        });
+        stylePills.appendChild(b);
+      });
+    }
+
+    /* =====================================================================
+     * 分頁 3：網路老人測驗（動態從題庫出題）
+     * ===================================================================== */
+    function shuffle(arr) {
+      const a = arr.slice();
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function startQuiz() {
+      const pool = shuffle(memesDB).slice(0, Math.min(5, memesDB.length));
+      quizQuestions = pool.map(item => {
+        const wrongs = shuffle(memesDB.filter(x => x.title !== item.title)).slice(0, 3);
+        const options = shuffle([item, ...wrongs]);
+        return { item, options };
+      });
+      quizIdx = 0;
+      quizScore = 0;
+      quizStartCard.style.display = 'none';
+      quizPlayCard.style.display = 'block';
+      renderQuizQuestion();
+    }
+
+    function renderQuizQuestion() {
+      quizAnswered = false;
+      const q = quizQuestions[quizIdx];
+      quizProgressFill.style.width = `${(quizIdx / quizQuestions.length) * 100}%`;
+      quizStepLabel.textContent = `第 ${quizIdx + 1} / ${quizQuestions.length} 題（分類：${q.item.category}）`;
+      quizQuestion.textContent = `請問網路流行梗「${q.item.title}」是什麼意思？`;
+      quizFeedback.className = 'quiz-fb';
+      btnNextQuestion.style.display = 'none';
+
+      quizOptions.innerHTML = '';
+      q.options.forEach(opt => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'opt-btn';
+        b.textContent = opt.meaning;
+        b.addEventListener('click', () => {
+          if (quizAnswered) return;
+          quizAnswered = true;
+          const isOk = opt.title === q.item.title;
+          if (isOk) quizScore += 1;
+
+          quizOptions.querySelectorAll('.opt-btn').forEach((btn, i) => {
+            const o = q.options[i];
+            if (o.title === q.item.title) btn.classList.add('correct');
+            else if (o.title === opt.title) btn.classList.add('wrong');
+          });
+
+          quizFeedback.className = 'quiz-fb show ' + (isOk ? 'ok' : 'bad');
+          quizFeedback.innerHTML = isOk
+            ? `✅ <strong>答對了！</strong>出處：${q.item.origin}`
+            : `❌ <strong>答錯囉！</strong>正解是：${q.item.meaning}`;
+
+          btnNextQuestion.textContent = quizIdx + 1 >= quizQuestions.length ? '查看我的網路年齡鑑定書 🏆' : '下一題 →';
+          btnNextQuestion.style.display = 'inline-flex';
+        });
+        quizOptions.appendChild(b);
+      });
+    }
+
+    function finishQuiz() {
+      quizProgressFill.style.width = '100%';
+      quizPlayCard.style.display = 'none';
+      quizStartCard.style.display = 'block';
+      certPreviewImg.src = generateCertImage();
+      certInAppNote.classList.remove('show');
+      certModal.classList.add('open');
+    }
+
+    function drawRoundRect(c, x, y, w, h, r) {
+      c.beginPath();
+      c.moveTo(x + r, y);
+      c.arcTo(x + w, y, x + w, y + h, r);
+      c.arcTo(x + w, y + h, x, y + h, r);
+      c.arcTo(x, y + h, x, y, r);
+      c.arcTo(x, y, x + w, y, r);
+      c.closePath();
+    }
+
+    function generateCertImage() {
+      const c = certCanvas.getContext('2d');
+      const W = 1080;
+      const H = 1350;
+      const total = quizQuestions.length || 5;
+      const pct = Math.round((quizScore / total) * 100);
+
+      let age = '58 歲';
+      let rank = '網路山頂洞人';
+      let stamp = '脫節警告';
+      let comment = '你是不是平常只看長輩圖？快把這頁存進書籤每天惡補最新流行梗！';
+
+      if (pct >= 100) {
+        age = '16 歲';
+        rank = '脆（Threads）迷因神仙';
+        stamp = '衝浪之神';
+        comment = '全部答對！你根本 24 小時住在網路上，最新迷因都逃不過你的法眼！';
+      } else if (pct >= 80) {
+        age = '21 歲';
+        rank = '迷因前線衝浪王';
+        stamp = '梗王認證';
+        comment = '只差一點點就滿分！跟年輕人聊天完全無代溝，留言區都靠你帶節奏！';
+      } else if (pct >= 60) {
+        age = '32 歲';
+        rank = '微社畜網路居民';
+        stamp = '勉強跟上';
+        comment = '熱門大梗都聽過，但偶爾滑脆還是會滿頭問號，建議配包零食多逛百科！';
+      } else if (pct >= 40) {
+        age = '45 歲';
+        rank = '半退隱江湖前輩';
+        stamp = '有點老了';
+        comment = '網路流行語換得太快，你已經開始聽不懂大家在笑什麼了！';
+      }
+
+      const bg = c.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#161925');
+      bg.addColorStop(1, '#0c0e14');
+      c.fillStyle = bg;
+      c.fillRect(0, 0, W, H);
+
+      c.strokeStyle = '#facc15';
+      c.lineWidth = 6;
+      drawRoundRect(c, 42, 42, W - 84, H - 84, 34);
+      c.stroke();
+
+      c.textAlign = 'center';
+      c.fillStyle = '#38bdf8';
+      c.font = '800 32px "Noto Sans TC", sans-serif';
+      c.fillText('— 2027 台灣流行梗百科・官方測驗 —', W / 2, 134);
+
+      c.fillStyle = '#ffffff';
+      c.font = '900 62px "Noto Sans TC", sans-serif';
+      c.fillText('網路衝浪年齡鑑定書', W / 2, 220);
+
+      drawRoundRect(c, 150, 268, W - 300, 96, 48);
+      c.fillStyle = 'rgba(250, 204, 21, 0.16)';
+      c.fill();
+      c.strokeStyle = '#facc15';
+      c.lineWidth = 4;
+      c.stroke();
+
+      c.fillStyle = '#fef08a';
+      c.font = '900 44px "Noto Sans TC", sans-serif';
+      c.fillText(`【${rank}】`, W / 2, 330);
+
+      c.fillStyle = '#94a3b8';
+      c.font = '700 32px "Noto Sans TC", sans-serif';
+      c.fillText('經鑑定您的心理網路年齡為', W / 2, 444);
+
+      c.save();
+      c.shadowColor = 'rgba(250, 204, 21, 0.45)';
+      c.shadowBlur = 26;
+      c.fillStyle = '#fde047';
+      c.font = '900 156px "Noto Sans TC", sans-serif';
+      c.fillText(age, W / 2, 606);
+      c.restore();
+
+      drawRoundRect(c, 130, 670, W - 260, 120, 22);
+      c.fillStyle = 'rgba(255,255,255,0.06)';
+      c.fill();
+      c.fillStyle = '#e2e8f0';
+      c.font = '900 44px "Noto Sans TC", sans-serif';
+      c.fillText(`答對 ${quizScore} / ${total} 題（正確率 ${pct}%）`, W / 2, 744);
+
+      // 評語＋紅章
+      drawRoundRect(c, 110, 840, W - 220, 220, 24);
+      c.fillStyle = 'rgba(255,255,255,0.05)';
+      c.fill();
+      c.strokeStyle = 'rgba(255,255,255,0.12)';
+      c.lineWidth = 2;
+      c.stroke();
+
+      c.textAlign = 'left';
+      c.fillStyle = '#facc15';
+      c.font = '800 30px "Noto Sans TC", sans-serif';
+      c.fillText('【鑑定師評語】', 146, 898);
+
+      c.fillStyle = '#f1f5f9';
+      c.font = '700 32px "Noto Sans TC", sans-serif';
+      const lines = wrapLines(c, comment, W - 460);
+      lines.forEach((ln, idx) => c.fillText(ln, 146, 954 + idx * 46));
+
+      c.save();
+      c.translate(860, 950);
+      c.rotate(-0.15);
+      const sz = 148;
+      drawRoundRect(c, -sz / 2, -sz / 2, sz, sz, 18);
+      c.fillStyle = 'rgba(244, 63, 94, 0.14)';
+      c.fill();
+      c.strokeStyle = '#f43f5e';
+      c.lineWidth = 7;
+      c.stroke();
+      const ch = Array.from(stamp);
+      c.fillStyle = '#f43f5e';
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.font = '900 46px "Kaiti TC", "DFKai-SB", "Noto Serif TC", serif';
+      c.fillText(ch[0] || '', -30, -28);
+      c.fillText(ch[1] || '',  30, -28);
+      c.fillText(ch[2] || '', -30,  30);
+      c.fillText(ch[3] || '',  30,  30);
+      c.restore();
+
+      const d = new Date();
+      const dateStr = `${d.getFullYear()}/${String(d.getMonth() + 1).padStart(2, '0')}/${String(d.getDate()).padStart(2, '0')}`;
+      c.textAlign = 'center';
+      c.textBaseline = 'alphabetic';
+      c.fillStyle = '#94a3b8';
+      c.font = '700 26px "Noto Sans TC", sans-serif';
+      c.fillText(`測驗日期：${dateStr}  ｜  免費玩「台灣流行梗百科」`, W / 2, 1246);
+
+      return certCanvas.toDataURL('image/png');
+    }
+
+    /* =====================================================================
+     * 純酷澎分潤卡片渲染
+     * ===================================================================== */
+    function buildPromoHTML(item) {
+      return `
+        <a class="promo-card" href="${item.url}" target="_blank" rel="noopener noreferrer"
+           style="background:${item.bg}; border-color:${item.borderColor};">
+          <div class="promo-card-top">
+            <span class="promo-badge">${item.badge}</span>
+            <span class="promo-disclosure">含分潤連結 / 贊助推薦</span>
+          </div>
+          <div class="promo-title">${item.title}</div>
+          <div class="promo-desc">${item.desc}</div>
+          <span class="promo-cta">${item.cta}</span>
+        </a>
+      `;
+    }
+
+    function renderPromo() {
+      promoTabs.innerHTML = '';
+      PROMO_LIST.forEach((item, idx) => {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'promo-tab' + (idx === promoIndex ? ' active' : '');
+        b.textContent = item.tabLabel;
+        b.addEventListener('click', () => {
+          promoIndex = idx;
+          renderPromo();
+        });
+        promoTabs.appendChild(b);
+      });
+      const cur = PROMO_LIST[promoIndex];
+      promoCardContainer.innerHTML = buildPromoHTML(cur);
+      modalPromoContainer.innerHTML = buildPromoHTML(cur);
+    }
+
+    /* =====================================================================
+     * 下載與純圖截圖工具
+     * ===================================================================== */
+    function canvasToBlob(cvs) {
+      return new Promise((resolve, reject) => {
+        if (cvs.toBlob) {
+          cvs.toBlob(b => (b ? resolve(b) : reject(new Error('blob fail'))), 'image/png', 1.0);
+        } else {
+          try {
+            const bin = atob(cvs.toDataURL('image/png').split(',')[1]);
+            const arr = new Uint8Array(bin.length);
+            for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+            resolve(new Blob([arr], { type: 'image/png' }));
+          } catch (e) {
+            reject(e);
+          }
+        }
+      });
+    }
+
+    async function downloadFromCanvas(cvs, filename, noteEl) {
+      if (isInAppBrowser) {
+        noteEl.classList.add('show');
+        showToast('💡 內建瀏覽器請點「純圖直接截圖」或切 Chrome');
+        return;
+      }
+      try {
+        const blob = await canvasToBlob(cvs);
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(() => URL.revokeObjectURL(url), 10000);
+        showToast('✅ 已開始下載高畫質 PNG！');
+      } catch (e) {
+        noteEl.classList.add('show');
+      }
+    }
+
+    function openPureWithCanvas(cvs) {
+      pureImg.src = cvs.toDataURL('image/png');
+      pureOverlay.classList.remove('clean-shot');
+      pureOverlay.classList.add('open');
+    }
+
+    function openExternalOrCopy() {
+      const cleanUrl = location.origin + location.pathname;
+      if (isLineBrowser) {
+        location.href = cleanUrl + '?openExternalBrowser=1';
+        return;
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(cleanUrl)
+          .then(() => showToast('📋 已複製網址！請貼到 Chrome 開啟存圖'))
+          .catch(() => showToast('請點右上角 ⋯ 選擇「在瀏覽器中開啟」'));
+      } else {
+        showToast('請點右上角 ⋯ 選擇「在瀏覽器中開啟」');
+      }
+    }
+
+    /* =====================================================================
+     * 初始化
+     * ===================================================================== */
+    function init() {
+      if (isLineBrowser) {
+        btnMakerNoteExt.textContent = '🚀 跳轉外部瀏覽器';
+        btnCertNoteExt.textContent = '🚀 跳轉外部瀏覽器';
+        makerInAppText.textContent = '📱 LINE 內建瀏覽器限制存圖，請點「跳轉外部瀏覽器」或直接「開啟純圖截圖」！';
+        certInAppText.textContent = '📱 LINE 內建瀏覽器限制存圖，請點「跳轉外部瀏覽器」或直接「開啟純圖截圖」！';
+      }
+
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.addEventListener('click', () => switchTab(b.dataset.tab));
+      });
+
+      searchInput.addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderWiki();
+      });
+
+      // Maker 事件
+      makerTopText.addEventListener('input', drawMemeCanvas);
+      makerBottomText.addEventListener('input', drawMemeCanvas);
+
+      photoUpload.addEventListener('change', e => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          const img = new Image();
+          img.onload = () => {
+            uploadedImg = img;
+            renderStylePills();
+            drawMemeCanvas();
+            showToast('📷 已套用你的照片！');
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+
+      document.getElementById('btnRandomMemeText').addEventListener('click', () => {
+        const pick = memesDB[Math.floor(Math.random() * memesDB.length)];
+        const parts = (pick.memeText || pick.title).split('｜');
+        makerTopText.value = parts[0] || pick.title;
+        makerBottomText.value = parts[1] || '';
+        drawMemeCanvas();
+      });
+
+      document.getElementById('btnDownloadMeme').addEventListener('click', () => {
+        drawMemeCanvas();
+        downloadFromCanvas(memeCanvas, `流行梗圖_${Date.now()}.png`, makerInAppNote);
+      });
+      document.getElementById('btnPureMeme').addEventListener('click', () => {
+        drawMemeCanvas();
+        openPureWithCanvas(memeCanvas);
+      });
+      document.getElementById('btnMakerNotePure').addEventListener('click', () => openPureWithCanvas(memeCanvas));
+      btnMakerNoteExt.addEventListener('click', openExternalOrCopy);
+
+      // Quiz 事件
+      document.getElementById('btnStartQuiz').addEventListener('click', startQuiz);
+      btnNextQuestion.addEventListener('click', () => {
+        if (quizIdx + 1 >= quizQuestions.length) finishQuiz();
+        else {
+          quizIdx += 1;
+          renderQuizQuestion();
+        }
+      });
+
+      // Cert 彈窗事件
+      document.getElementById('btnCloseCert').addEventListener('click', () => certModal.classList.remove('open'));
+      certModal.addEventListener('click', e => { if (e.target === certModal) certModal.classList.remove('open'); });
+      document.getElementById('btnDownloadCert').addEventListener('click', () => {
+        downloadFromCanvas(certCanvas, `網路衝浪年齡鑑定書_${Date.now()}.png`, certInAppNote);
+      });
+      document.getElementById('btnPureCert').addEventListener('click', () => {
+        certModal.classList.remove('open');
+        openPureWithCanvas(certCanvas);
+      });
+      document.getElementById('btnCertNotePure').addEventListener('click', () => {
+        certModal.classList.remove('open');
+        openPureWithCanvas(certCanvas);
+      });
+      btnCertNoteExt.addEventListener('click', openExternalOrCopy);
+
+      pureImg.addEventListener('click', () => pureOverlay.classList.toggle('clean-shot'));
+      document.getElementById('btnClosePure').addEventListener('click', () => pureOverlay.classList.remove('open'));
+
+      document.getElementById('btnShufflePromo').addEventListener('click', () => {
+        promoIndex = (promoIndex + 1) % PROMO_LIST.length;
+        renderPromo();
+      });
+
+      renderPromo();
+      renderWiki();
+      renderStylePills();
+      drawMemeCanvas();
+      loadGoogleSheetData();
+    }
+
+    init();
+  </script>
+</body>
+</html>
